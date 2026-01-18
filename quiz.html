@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body class="page-quiz">
+    <header>
+        <h1>Quiz : HTML, CSS et JavaScript</h1>
+    </header>
+    <nav>
+        <ul> 
+
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="parcours.html">Parcours</a></li>
+            <li><a href="competences.html">Compétences</a></li>
+            <li><a href="stages.html">Stages</a></li>
+            <li><a href="matieres.html">Matières</a></li>
+            <li><a href="quiz.html">Quiz</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="temoignage.html">Témoignage</a></li>
+        </ul>
+    </nav>
+    <main>
+      
+      <form id="quizForm">
+
+    
+      <div class="question">
+        <p>1. Quelle balise définit un titre principal sur une page ?</p>
+        <label><input type="radio" name="q1" value="h1"> &lt;h1&gt;</label><br>
+        <label><input type="radio" name="q1" value="title"> &lt;title&gt;</label><br>
+        <label><input type="radio" name="q1" value="p"> &lt;p&gt;</label><br>
+      </div>
+
+      
+      <div class="question">
+        <p>2. Quelle balise permet de créer un lien cliquable ?</p>
+        <label><input type="radio" name="q2" value="link"> &lt;link&gt;</label><br>
+        <label><input type="radio" name="q2" value="a"> &lt;a&gt;</label><br>
+        <label><input type="radio" name="q2" value="href"> &lt;href&gt;</label><br>
+      </div>
+
+      
+      <div class="question">
+        <p>3. Quelle propriété CSS change la couleur du texte ?</p>
+        <label><input type="radio" name="q3" value="color"> color</label><br>
+        <label><input type="radio" name="q3" value="background-color"> background-color</label><br>
+        <label><input type="radio" name="q3" value="font-size"> font-size</label><br>
+      </div>
+
+      
+      <div class="question">
+        <p>4. Quelle propriété CSS change la taille de la police ?</p>
+        <label><input type="radio" name="q4" value="text-size"> text-size</label><br>
+        <label><input type="radio" name="q4" value="font-size"> font-size</label><br>
+        <label><input type="radio" name="q4" value="text-font"> text-font</label><br>
+      </div>
+
+      
+      <div class="question">
+        <p>5. Quel sélecteur CSS cible tous les &lt;p&gt; de la page ?</p>
+        <label><input type="radio" name="q5" value=".p"> .p</label><br>
+        <label><input type="radio" name="q5" value="#p"> #p</label><br>
+        <label><input type="radio" name="q5" value="p"> p</label><br>
+      </div>
+
+      
+      <div class="question">
+        <p>6. Pour placer deux images côte à côte, quelle propriété CSS est utilisée ?</p>
+        <label><input type="radio" name="q6" value="block"> display: block</label><br>
+        <label><input type="radio" name="q6" value="inline-block"> display: inline-block</label><br>
+        <label><input type="radio" name="q6" value="float-center"> float: center</label><br>
+      </div>
+
+      
+      <div class="question">
+        <p>7. Quelle méthode JavaScript permet d’afficher un message dans la console ?</p>
+        <label><input type="radio" name="q7" value="console.log()"> console.log()</label><br>
+        <label><input type="radio" name="q7" value="alert()"> alert()</label><br>
+        <label><input type="radio" name="q7" value="document.write()"> document.write()</label><br>
+      </div>
+
+      
+      <div class="question">
+        <p>8. Quelle balise HTML est utilisée pour inclure un fichier JavaScript externe ?</p>
+        <label><input type="radio" name="q8" value="script"> &lt;script src="script.js"&gt;&lt;/script&gt;</label><br>
+        <label><input type="radio" name="q8" value="js"> &lt;js src="script.js"&gt;&lt;/js&gt;</label><br>
+        <label><input type="radio" name="q8" value="link"> &lt;link rel="script" href="script.js"&gt;</label><br>
+      </div>
+
+      
+      <div class="question">
+        <p>9. Quelle méthode JavaScript permet de récupérer un élément par son id ?</p>
+        <label><input type="radio" name="q9" value="getElementById"> document.getElementById("id")</label><br>
+        <label><input type="radio" name="q9" value="querySelectorAll"> document.querySelectorAll("id")</label><br>
+        <label><input type="radio" name="q9" value="getElementsByTagName"> document.getElementsByTagName("id")</label><br>
+      </div>
+
+      
+      <div class="question">
+        <p>10. Pour valider un formulaire et afficher la note avec JavaScript, quelle méthode est la plus adaptée ?</p>
+        <label><input type="radio" name="q10" value="addEventListener"> addEventListener("submit", function)</label><br>
+        <label><input type="radio" name="q10" value="onclick"> onclick="submit"</label><br>
+        <label><input type="radio" name="q10" value="onchange"> onchange="validate()"</label><br>
+      </div>
+      
+      <button type="button" onclick="verifierQuiz()">Valider</button>
+    </form>
+    
+    
+    <div id="result" class="result" style="display:none;"></div>
+  
+  </main>
+
+  
+  
+  <script>
+
+    function verifierQuiz() {
+      const reponsesCorrectes = {
+        q1: "h1",
+        q2: "a",
+        q3: "color",
+        q4: "font-size",
+        q5: "p",
+        q6: "inline-block",
+        q7: "console.log()",
+        q8: "script",
+        q9: "getElementById",
+        q10: "addEventListener"
+      };
+      
+      let score = 0;
+      let details = "<h3>Réponses correctes :</h3><ul>";
+        for (let q in reponsesCorrectes) {
+          const question = document.querySelector('input[name="' + q + '"]:checked');
+          if (question) {
+            if (question.value === reponsesCorrectes[q]) {
+              score++;
+            }
+          }
+          details += "<li>" + q.toUpperCase() + " : " + reponsesCorrectes[q] + "</li>";
+        }
+        details += "</ul>";
+        const resultDiv = document.getElementById("result");
+        resultDiv.style.display = "block";
+        resultDiv.innerHTML = "<h2>Votre score : " + score + " / 10</h2>" + details;
+        window.scrollTo(0, document.body.scrollHeight);
+        }
+  </script>
+  
+
+
+<footer>
+  <p>© 2026 - Hammami Imen</p>
+</footer>
+    
+  
+</body>
+</html>
